@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arpita - Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: rgb(4, 4, 41);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      height: 80px;
+      background-color: rgb(34, 34, 48);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      background-color: rgb(9, 208, 244);
+      color: black;
+    }
+
+    .left {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: rgb(9, 208, 244);
+    }
+
+    #home {
+      display: block;
+      padding: 100px 20px;
+    }
+
+    .firstSection {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        flex-wrap: wrap;
+        margin: 60px 0;
+      }
+      .firstSection > div {
+        width: 45%;
+        min-width: 300px;
+      }
+      .leftSection {
+        font-size: 2.5rem;
+      }
+      .leftSection .buttons{
+        padding: 40px 0px;
+      }
+      .leftSection .btn{
+        padding: 12px 24px;
+        background-color: rgb(41, 41, 91);
+        color: white;
+        border: 2px solid white;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-right: 10px;
+        transition: 0.3s;
+      }
+      .leftSection .btn:hover{
+        background-color: rgb(9, 208, 244);
+        color: black;
+        transform: scale(1.05);
+      }
+      .rightSection img {
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        margin-left: 30%;
+      }
+      .purple {
+        color: rgb(9, 208, 244);
+      }
+      .text-gray {
+        color: gray;
+      }
+      #element {
+        color: rgb(9, 208, 244);
+      }
+
+    /* About Section */
+    #about {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    #about h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    #about p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+      color: #ccc;
+    }
+
+    /* Skills Section */
+    #skills {
+      padding: 80px 20px;
+      background: rgb(31, 29, 50);
+      text-align: center;
+    }
+    #skills h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+    }
+    .skill {
+      background: #1e1e2f;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      font-weight: 600;
+    }
+
+    /* Projects */
+    #projects {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    #projects h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: #1e1e2f;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .project-card h3 {
+      color: rgb(9, 208, 244);
+      margin-bottom: 10px;
+    }
+    .project-card p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+    /* Projects */
+    #experience {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    #experience h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .experience-card {
+      background: #1e1e2f;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      transition: 0.3s;
+    }
+    .experience-card:hover {
+      transform: translateY(-5px);
+    }
+    .experience-card h3 {
+      color: rgb(9, 208, 244);
+      margin-bottom: 10px;
+    }
+    .experience-card p {
+      font-size: 0.6rem;
+      color: #ccc;
+    }
+
+    /* Contact */
+    #contact {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    #contact p {
+      font-size: 1.1rem;
+      margin: 8px 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: rgb(31 29 50);
+    }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 23px 40px;
+      justify-content: space-evenly;
+    }
+    .footer ul {
+      list-style: none;
+      line-height: 1.8;
+    }
+    footer .footer-rights{
+      text-align: center;
+      color: gray;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="left">Arpita's Portfolio</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Home -->
+  <section id="home">
+    <div class="firstSection">
+      <div class="leftSection">
+        Hi, My name is <span class="purple">Arpita</span><br />
+        and I am a passionate <span id="element"></span>
+        <div class="buttons">
+  <!-- Download Resume (CSE) -->
+  <a href="Arpurcse.pdf"  target="_blank">
+    
+    <button class="btn">Download Resume (CSE)</button>
+  </a>
+  <!-- Download Resume (ECE) -->
+  <a href="Arpita Electronics Engineer.pdf">
+      <button class="btn">Download Resume (ECE)</button>
+    </a>
+  
+  <!-- Visit Github -->
+  <a href="https://github.com/arpitamaurya83217-dot" target="_blank">
+    <button class="btn">Visit Github</button>
+  </a>
+</div>
+
+      </div>
+      <div class="rightSection">
+        <img src="newimage.jpeg" alt="Profile Image" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I'm Arpita, a web developer and electronics engineer who enjoys solving real-world problems through clean code and creative debugging. 
+      I specialize in server-side routing, responsive design, and modern front-end technologies.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">React</div>
+      <div class="skill">Node.js</div>
+      <div class="skill">C / Embedded</div>
+      <div class="skill">MongoDb</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <h3>Portfolio Website</h3>
+        <p>A modern responsive portfolio built with HTML, CSS and JavaScript.</p>
+      </div>
+      <div class="project-card">
+       
+        <h3>Blog-Asssesment</h3>
+         <a href="https://blog-assesment-1.onrender.com/api/blogs" target="_blank">blog-Assesment</a>
+        <p>MERN stack website with authentication and user-friendly UI.</p>
+        
+      </div>
+      
+    </div>
+  </section>
+
+    <!-- Experience -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="experience-grid">
+      <div class="experience-card">
+        <h3>Summer-Internship</h3>
+        <p>completed my four weeks of training (from June 30, 2025 to July 26, 2025)
+at LOCOMOTIVE WORKSHOP, CHARBAGH, LUCKNOW. The primary objective of this
+training was to gain practical knowledge of industrial operations and management processes.
+During the course of the training, I was exposed to various real-time industrial activities and
+practical applications of the concepts I had previously studied in my academic curriculum. This
+hands-on experience provided insights that are often not possible to acquire at the institutional
+level, thereby bridging the gap between theoretical learning and practical implementation.</p>
+        
+      </div>
+      <div class="experience-card">
+       
+        <h3>Embedded-Internship</h3>
+         
+        <p>I learned during the
+internship at EMERTXE INFORMATION TECHNOLOGY, including C
+programming, microcontroller interfacing, and software tools like MPLAB
+and PICSimLab.</p>
+        
+      </div>
+      
+    </div>
+  </section>
+
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p> Phone: +91-7007873505</p>
+    <p> Email: arpitamaurya83217@gmail.com</p>
+    <p><a href="linkedin.com/in/arpita-maurya-174652276">LinkedIn</a> | <a href="https://github.com/arpitamaurya83217-dot">GitHub</a></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer">
+      <div>
+        <h3>Arpita's Developer Portfolio</h3>
+        <p>Building web apps and electronics projects with passion.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Home</li>
+          <li>About</li>
+          <li>Skills</li>
+          <li>Projects</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li>Contact</li>
+          <li>GitHub</li>
+          <li>LinkedIn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-rights">
+      Copyright &#169; Arpita'sportfolio.com | All rights reserved
+    </div>
+  </footer>
+
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+<script>
+  var typed = new Typed("#element", {
+    strings: ["Web Developer", "Electronics Engineer"],
+    typeSpeed: 80,
+    backSpeed: 80,
+    loop: true
+  });
+</script>
+</body>
+</html>
